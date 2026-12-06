@@ -1,1 +1,458 @@
+
 @import "tailwindcss";
+
+/* =========================================
+   CAMPUS GAMERS HUB — BRAND THEME
+========================================= */
+
+@theme {
+  /* Brand colours */
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-secondary: #2563eb;
+
+  /* Backgrounds */
+  --color-background: #080f20;
+  --color-surface: #101a30;
+  --color-surface-elevated: #17243d;
+
+  /* Text */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+
+  /* Status colours */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  /* Borders */
+  --color-border: #253451;
+
+  /* Typography */
+  --font-sans: "Inter", sans-serif;
+}
+
+/* =========================================
+   GLOBAL BASE STYLES
+========================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    width: 100%;
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    max-width: 100%;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* =========================================
+   GLOBAL GAMING BACKGROUND ATMOSPHERE
+========================================= */
+
+.site-atmosphere {
+  position: relative;
+  isolation: isolate;
+  background-color: #080817;
+
+  background-image:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(112, 0, 255, 0.20),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 85% 22%,
+      rgba(0, 65, 255, 0.20),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      rgba(73, 0, 160, 0.12),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #080817 0%,
+      #0b1028 45%,
+      #080817 100%
+    );
+}
+
+/* Additional ambient neon lighting */
+
+.site-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 45%,
+      rgba(119, 0, 255, 0.10),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 100% 75%,
+      rgba(0, 110, 255, 0.10),
+      transparent 35%
+    );
+}
+
+/* =========================================
+   HERO HEADLINE ANIMATIONS
+========================================= */
+
+@keyframes headline-line-loop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+    filter: blur(7px);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  88% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+    filter: blur(7px);
+  }
+}
+
+.hero-line-loop {
+  opacity: 0;
+  animation: headline-line-loop 9s ease-in-out infinite;
+  will-change: opacity, transform, filter;
+}
+
+.hero-line-delay-1 {
+  animation-delay: 0s;
+}
+
+.hero-line-delay-2 {
+  animation-delay: 0.7s;
+}
+
+.hero-line-delay-3 {
+  animation-delay: 1.4s;
+}
+
+/* =========================================
+   COMPLETE HEADLINE MOTION
+========================================= */
+
+@keyframes headline-motion {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.025) rotate(-0.4deg);
+  }
+}
+
+.hero-headline-motion {
+  transform-origin: left center;
+  animation: headline-motion 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* =========================================
+   GAMING ARTWORK FLOATING ANIMATION
+========================================= */
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-float {
+  animation: soft-float 5s ease-in-out infinite;
+}
+
+/* =========================================
+   PURPLE GLOW EFFECT
+========================================= */
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.12);
+  }
+
+  50% {
+    box-shadow: 0 0 45px rgba(139, 92, 246, 0.3);
+  }
+}
+
+.hero-glow {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* =========================================
+   RESPONSIVE STYLES
+========================================= */
+
+@media (max-width: 640px) {
+  .hero-headline-motion {
+    transform-origin: center;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-line-loop,
+  .hero-headline-motion,
+  .hero-float,
+  .hero-glow {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Hero artwork integration */
+.hero-section {
+  background:
+    radial-gradient(
+      ellipse at 15% 35%,
+      rgba(91, 33, 182, 0.16),
+      transparent 45%
+    ),
+    linear-gradient(
+      110deg,
+      #080817 0%,
+      #0a0c20 55%,
+      #080817 100%
+    );
+}
+
+.hero-artwork {
+  opacity: 0.95;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 12%,
+    black 42%,
+    black 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 12%,
+    black 42%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.hero-artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      #080817 0%,
+      rgba(8, 8, 23, 0.8) 15%,
+      transparent 65%
+    ),
+    linear-gradient(
+      to bottom,
+      #080817 0%,
+      transparent 18%,
+      transparent 75%,
+      #080817 100%
+    );
+}
+
+@media (max-width: 1023px) {
+  .hero-artwork {
+    opacity: 0.3;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      transparent 95%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      transparent 95%
+    );
+  }
+
+  .hero-artwork::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 8, 23, 0.2),
+      #080817 95%
+    );
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    background-color: #080817;
+  }
+}
+
+/* Hero artwork appearance */
+
+/* Desktop: blend artwork edges into the atmosphere */
+@media (min-width: 768px) {
+  .hero-artwork {
+    mask-image: radial-gradient(
+      ellipse 76% 76% at 50% 46%,
+      black 52%,
+      rgba(0, 0, 0, 0.9) 68%,
+      transparent 100%
+    );
+
+    -webkit-mask-image: radial-gradient(
+      ellipse 76% 76% at 50% 46%,
+      black 52%,
+      rgba(0, 0, 0, 0.9) 68%,
+      transparent 100%
+    );
+  }
+}
+
+/* Mobile: display the artwork clearly as an image */
+@media (max-width: 767px) {
+  .hero-artwork {
+    mask-image: none;
+    -webkit-mask-image: none;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(124, 58, 237, 0.2));
+  }
+}
+
+@keyframes games-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.games-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: games-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.games-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes games-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.games-marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.games-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: games-marquee 100s linear infinite;
+  will-change: transform;
+}
+
+.games-marquee-wrapper:hover .games-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .games-marquee-track {
+    animation-play-state: paused;
+  }
+}

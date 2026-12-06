@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import million from "million/compiler";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-})
+  plugins: [million.vite({ auto: true }), react(), tailwindcss()],
+});
